@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPER CONNECT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080f20;color:white;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#101c35;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:22px;font-weight:bold;color:#65a8ff}
+.profile{background:#263c60;padding:10px;border-radius:50%}
+main{padding:20px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#aab8d0;font-size:14px;line-height:1.5}
+.hero{background:linear-gradient(135deg,#174b9b,#713dc0);padding:23px;border-radius:20px;margin:22px 0}
+.hero h2{font-size:22px}
+.hero p{font-size:14px;line-height:1.5}
+.card{background:#14213a;padding:19px;border-radius:16px;margin:12px 0;border:1px solid #263b5c}
+.card h3{margin:8px 0}
+.card p{color:#aab8d0;font-size:13px}
+.emoji{font-size:28px}
+button{background:#347cf0;color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:bold;cursor:pointer}
+input,textarea,select{width:100%;padding:13px;background:#0c1730;color:white;border:1px solid #354c70;border-radius:10px;margin:9px 0;font-size:15px}
+nav{position:fixed;bottom:0;left:0;width:100%;background:#101c35;display:flex;justify-content:space-around;padding:13px 3px;border-top:1px solid #263b5c}
+nav button{background:transparent;padding:8px 5px;font-size:11px}
+nav button.active{color:#65a8ff}
+.page{display:none;padding-bottom:85px}
+.page.active{display:block}
+.result{color:#76c9a3;margin-top:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🌍 SUPER CONNECT</div>
+<div class="profile">👤</div>
+</header>
+
+<main>
+<section class="page active" id="home">
+<h1>Bienvenue dans le monde connecté !</h1>
+<p class="subtitle">Communiquez, traduisez et découvrez le monde sans barrières linguistiques.</p>
+<div class="hero">
+<h2>🌍 Le monde parle, nous connectons.</h2>
+<p>Une seule application pour communiquer avec tout le monde.</p>
+<button onclick="showPage('translate')">Commencer maintenant →</button>
+</div>
+<h2>Nos services</h2>
+<div class="card" onclick="showPage('translate')">
+<div class="emoji">🌐</div>
+<h3>Traducteur intelligent</h3>
+<p>Traduisez vos textes et conversations.</p>
+</div>
+<div class="card" onclick="showPage('ai')">
+<div class="emoji">🤖</div>
+<h3>Assistant IA</h3>
+<p>Posez vos questions à votre assistant.</p>
+</div>
+<div class="card" onclick="showPage('messages')">
+<div class="emoji">💬</div>
+<h3>Messagerie mondiale</h3>
+<p>Discutez avec vos proches.</p>
+</div>
+<div class="card" onclick="showPage('calls')">
+<div class="emoji">📹</div>
+<h3>Appels audio et vidéo</h3>
+<p>Restez proches, partout dans le monde.</p>
+</div>
+</section>
+
+<section class="page" id="translate">
+<h1>🌐 Traducteur</h1>
+<p class="subtitle">Traduisez facilement vos messages.</p>
+<select id="from"><option>Français</option><option>English</option><option>Lingala</option><option>Swahili</option><option>Español</option></select>
+<textarea id="source" placeholder="Écrivez votre texte ici..."></textarea>
+<select id="to"><option>English</option><option>Français</option><option>Lingala</option><option>Swahili</option><option>Español</option></select>
+<button onclick="alert('La traduction IA sera connectée dans la prochaine étape.')">Traduire</button>
+<p class="result">Votre traduction apparaîtra ici lorsque le moteur IA sera connecté.</p>
+</section>
+
+<section class="page" id="ai">
+<h1>🤖 Assistant IA</h1>
+<p class="subtitle">Votre assistant intelligent personnel.</p>
+<div class="card">Bonjour ! Je suis votre futur assistant SUPER CONNECT. Comment puis-je vous aider ?</div>
+<input placeholder="Posez votre question...">
+<button onclick="alert('L’intelligence artificielle sera connectée prochainement.')">Envoyer</button>
+</section>
+
+<section class="page" id="messages">
+<h1>💬 Messagerie</h1>
+<p class="subtitle">Votre espace de communication mondiale.</p>
+<div class="card">📩 Vos conversations apparaîtront ici.</div>
+<p class="subtitle">La messagerie en temps réel sera activée après la connexion du serveur.</p>
+</section>
+
+<section class="page" id="calls">
+<h1>📹 Appels</h1>
+<p class="subtitle">Restez en contact avec le monde entier.</p>
+<div class="card">
+<div class="emoji">📞</div>
+<h3>Appels audio et vidéo</h3>
+<p>La fonction d'appel sera disponible après l'intégration du service de communication.</p>
+</div>
+</section>
+</main>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">🏠<br>Accueil</button>
+<button onclick="showPage('translate',this)">🌐<br>Traduire</button>
+<button onclick="showPage('ai',this)">🤖<br>Assistant</button>
+<button onclick="showPage('messages',this)">💬<br>Messages</button>
+<button onclick="showPage('calls',this)">📹<br>Appels</button>
+</nav>
+
+<script>
+function showPage(id,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(button)button.classList.add('active');
+else{
+let buttons=document.querySelectorAll('nav button');
+let index=['home','translate','ai','messages','calls'].indexOf(id);
+buttons[index].classList.add('active');
+}
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
